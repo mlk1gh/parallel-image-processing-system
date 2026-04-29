@@ -1,0 +1,82 @@
+[
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440001",
+    "position": 1,
+    "filepath": "src/pages/slides/Slide01Title.tsx",
+    "title": "Parallel Image Processing System",
+    "description": "Title slide — deck overview, prepared for Computer Science Dept., April 2026",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440002",
+    "position": 2,
+    "filepath": "src/pages/slides/Slide02Bottleneck.tsx",
+    "title": "The Sequential Bottleneck",
+    "description": "Problem statement — pixel volume, single-thread limit, kernel cost, idle cores",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440003",
+    "position": 3,
+    "filepath": "src/pages/slides/Slide03DataParallel.tsx",
+    "title": "Data-Parallel Decomposition",
+    "description": "Strategy — horizontal strip partition across 4 workers with visual diagram",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440004",
+    "position": 4,
+    "filepath": "src/pages/slides/Slide04SharedBuffer.tsx",
+    "title": "SharedArrayBuffer Setup",
+    "description": "Code slide — SharedArrayBuffer allocation and per-worker row boundary computation",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440005",
+    "position": 5,
+    "filepath": "src/pages/slides/Slide05WorkerThreads.tsx",
+    "title": "Spawning Worker Threads",
+    "description": "Code slide — Worker Thread creation loop, workerData, Promise.all synchronization",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440006",
+    "position": 6,
+    "filepath": "src/pages/slides/Slide06StripeFunction.tsx",
+    "title": "The Stripe Processing Function",
+    "description": "Code slide — worker thread entry point, isMainThread guard, grayscale stripe loop",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440007",
+    "position": 7,
+    "filepath": "src/pages/slides/Slide07Operations.tsx",
+    "title": "Five Operations, Five Strategies",
+    "description": "Table — all 5 operations with their parallel decomposition strategy",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440008",
+    "position": 8,
+    "filepath": "src/pages/slides/Slide08Performance.tsx",
+    "title": "Performance Results",
+    "description": "Speedup measurements — 4 stat cards showing 3.1×, 2.9×, 2.4×, 2.2× with Amdahl context",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440009",
+    "position": 9,
+    "filepath": "src/pages/slides/Slide09Architecture.tsx",
+    "title": "System Architecture",
+    "description": "Flow diagram — React client → Express API → sharp decode → sequential/parallel passes → response",
+    "speakerNotes": ""
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440010",
+    "position": 10,
+    "filepath": "src/pages/slides/Slide10Findings.tsx",
+    "title": "Key Findings",
+    "description": "Closing slide — dark navy, 5 numbered findings, decorative circle motif",
+    "speakerNotes": ""
+  }
+]

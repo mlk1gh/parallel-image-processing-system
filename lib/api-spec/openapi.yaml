@@ -1,0 +1,188 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Parallel Image Processing System API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: image-processing
+    description: Image processing operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /process:
+    post:
+      operationId: processImage
+      tags: [image-processing]
+      summary: Process an image with both sequential and parallel methods
+      description: |
+        Accepts a base64-encoded image and an operation name.
+        Returns base64-encoded output image along with execution times
+        for both sequential and parallel versions.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProcessImageRequest"
+      responses:
+        "200":
+          description: Processing result with timing comparison
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcessImageResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /operations:
+    get:
+      operationId: listOperations
+      tags: [image-processing]
+      summary: List available processing operations
+      description: Returns metadata for all supported image processing operations
+      responses:
+        "200":
+          description: List of available operations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationsListResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ProcessImageRequest:
+      type: object
+      properties:
+        imageData:
+          type: string
+          description: Base64-encoded image data (data URL or raw base64)
+        operation:
+          type: string
+          enum: [grayscale, blur, edge_detection, threshold, resize]
+          description: The image processing operation to apply
+        params:
+          $ref: "#/components/schemas/ProcessingParams"
+      required:
+        - imageData
+        - operation
+
+    ProcessingParams:
+      type: object
+      properties:
+        blurRadius:
+          type: ["number", "null"]
+          description: Blur radius for Gaussian blur (default 3)
+        threshold:
+          type: ["number", "null"]
+          description: Threshold value 0-255 for thresholding (default 128)
+        resizeWidth:
+          type: ["number", "null"]
+          description: Target width for resize operation
+        resizeHeight:
+          type: ["number", "null"]
+          description: Target height for resize operation
+
+    ProcessImageResponse:
+      type: object
+      properties:
+        outputImageData:
+          type: string
+          description: Base64-encoded processed image (data URL)
+        operation:
+          type: string
+          description: Operation that was applied
+        sequentialTimeMs:
+          type: number
+          description: Sequential processing time in milliseconds
+        parallelTimeMs:
+          type: number
+          description: Parallel processing time in milliseconds
+        speedup:
+          type: number
+          description: Speedup ratio (sequential / parallel)
+        imageWidth:
+          type: number
+          description: Output image width in pixels
+        imageHeight:
+          type: number
+          description: Output image height in pixels
+        parallelStrategy:
+          type: string
+          description: Description of the parallel strategy used
+      required:
+        - outputImageData
+        - operation
+        - sequentialTimeMs
+        - parallelTimeMs
+        - speedup
+        - imageWidth
+        - imageHeight
+        - parallelStrategy
+
+    Operation:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        parallelStrategy:
+          type: string
+        category:
+          type: string
+      required:
+        - id
+        - name
+        - description
+        - parallelStrategy
+        - category
+
+    OperationsListResponse:
+      type: object
+      properties:
+        operations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Operation"
+      required:
+        - operations
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

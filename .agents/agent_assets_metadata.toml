@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-rXWTbiopV1vSW7Nx4zzi"
+uri = "file://.local/outputs/Code-Copilot.pptx"
+type = "slides"
+title = "Code Copilot.pptx"

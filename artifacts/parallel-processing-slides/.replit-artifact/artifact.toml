@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/parallel-processing-slides/"
+title = "Parallel Image Processing — Presentation"
+version = "1.0.0"
+id = "artifacts/parallel-processing-slides"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/parallel-processing-slides/" ]
+localPort = 25708
+
+[services.development]
+run = "pnpm --filter @workspace/parallel-processing-slides run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/parallel-processing-slides", "run", "build" ]
+publicDir = "artifacts/parallel-processing-slides/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25708"
+BASE_PATH = "/parallel-processing-slides/"

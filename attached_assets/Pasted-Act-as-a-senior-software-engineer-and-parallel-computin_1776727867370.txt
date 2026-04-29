@@ -1,0 +1,192 @@
+Act as a senior software engineer and parallel computing expert.
+
+Help me build a complete Parallel Image Processing System for a university project.
+
+The system should demonstrate how parallel computing improves the performance of image processing tasks.
+
+The system must include both sequential and parallel implementations so performance can be compared.
+
+Use clear modular design and explain each component.
+
+--------------------------------------------------
+SYSTEM GOAL
+--------------------------------------------------
+
+Create a system that processes images faster using parallel computing techniques such as multi-threading, multiprocessing, OpenMP, or CUDA.
+
+The system should allow users to:
+1. upload an image
+2. select an image processing operation
+3. process the image using parallel computing
+4. display the output image
+5. compare execution time between sequential and parallel versions
+
+--------------------------------------------------
+FUNCTIONAL REQUIREMENTS
+--------------------------------------------------
+
+The system must include the following operations:
+
+1. Convert image to grayscale
+2. Apply Gaussian blur filter
+3. Detect edges using Sobel or Canny edge detection
+4. Apply image thresholding
+5. Resize image
+
+Each operation must have:
+• sequential version
+• parallel version
+
+--------------------------------------------------
+SYSTEM MODULES
+--------------------------------------------------
+
+Design the system using modular structure:
+
+Module 1: Image Input Module
+- load image from file
+- validate image format
+- convert image to array format
+
+Module 2: Sequential Processing Module
+- grayscale conversion (sequential)
+- gaussian blur (sequential)
+- edge detection (sequential)
+- thresholding (sequential)
+
+Module 3: Parallel Processing Module
+- grayscale conversion using parallel processing
+- gaussian blur using parallel processing
+- edge detection using parallel processing
+- thresholding using parallel processing
+
+Parallelization techniques can include:
+• multiprocessing
+• multithreading
+• OpenMP
+• CUDA
+• NumPy vectorization
+
+Module 4: Performance Measurement Module
+- measure execution time for each operation
+- calculate speedup using formula:
+  speedup = sequential time / parallel time
+
+Module 5: Output Module
+- display processed image
+- show performance comparison results
+- print execution time table
+
+--------------------------------------------------
+TECHNOLOGY STACK
+--------------------------------------------------
+
+Language:
+Python
+
+Libraries:
+OpenCV
+NumPy
+multiprocessing or concurrent.futures
+matplotlib
+time
+
+Optional:
+CUDA or OpenMP
+
+--------------------------------------------------
+SYSTEM WORKFLOW
+--------------------------------------------------
+
+Step 1:
+User selects image file
+
+Step 2:
+User selects processing operation
+
+Step 3:
+System runs sequential version
+
+Step 4:
+System runs parallel version
+
+Step 5:
+System records execution time
+
+Step 6:
+System displays:
+processed image
+execution time comparison
+speedup result
+
+--------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------
+
+Generate:
+
+1. System architecture design
+2. Python implementation
+3. Explanation of parallel strategy
+4. Performance comparison table
+5. Example results format
+
+--------------------------------------------------
+EXAMPLE PERFORMANCE TABLE
+--------------------------------------------------
+
+Operation | Sequential Time | Parallel Time | Speedup
+Grayscale | 0.45 sec | 0.18 sec | 2.5x
+Blur | 0.70 sec | 0.30 sec | 2.3x
+Edge Detection | 1.10 sec | 0.40 sec | 2.75x
+
+--------------------------------------------------
+CODING REQUIREMENTS
+--------------------------------------------------
+
+Code must:
+
+be clean and readable
+use functions for each operation
+include comments explaining parallel logic
+allow easy addition of new image filters
+work on normal computer without GPU
+
+--------------------------------------------------
+OPTIONAL FEATURES
+--------------------------------------------------
+
+Add optional features:
+
+batch image processing
+real-time processing
+performance graph visualization
+GUI using simple interface
+
+--------------------------------------------------
+FINAL OUTPUT STRUCTURE
+--------------------------------------------------
+
+Project structure example:
+
+parallel-image-processing/
+│
+├── main.py
+├── sequential.py
+├── parallel.py
+├── performance.py
+├── utils.py
+├── images/
+├── results/
+└── README.md
+
+Explain what each file does.
+
+--------------------------------------------------
+IMPORTANT
+--------------------------------------------------
+
+Explain clearly:
+why parallel processing is faster
+how image is divided into parts
+how threads/processes work together
